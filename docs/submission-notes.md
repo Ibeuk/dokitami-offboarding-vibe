@@ -6,7 +6,7 @@ A mini employee offboarding tracker built as a static web app (plain HTML, CSS a
 
 ## Links
 
-- Live demo: https://dokitami-offboarding-vibe.netlify.app/ (Netlify, free plan). Netlify adds a small HTML comment and a script tag to the served `index.html`; every other file is byte-identical to the commit.
+- Live demo: https://dokitami-offboarding-vibe.netlify.app/ (Netlify, free plan). It deploys automatically from the `main` branch of the GitHub repository with no build step. The publish directory is the repository root, so `README.md` and `docs/` are also served. Netlify adds a small HTML comment and a script tag to the served `index.html`; the other app files are byte-identical to the commit.
 - Public GitHub repository: https://github.com/Ibeuk/dokitami-offboarding-vibe
 - Release with the source ZIP: https://github.com/Ibeuk/dokitami-offboarding-vibe/releases/tag/v1.0.0
 - Verified source commit: `0ab8a32803cac1c5e1aec7efc3a8f3afd8957a5e` (the app and README as tested). Later commits only change documentation (README wording and these notes); the app files are unchanged.
@@ -25,6 +25,7 @@ A mini employee offboarding tracker built as a static web app (plain HTML, CSS a
 - Asked for a pre-submission review and named the Mark Paid future-date issue.
 - Asked for the packaging, the repository, and these notes, then for the Netlify deployment and the GitHub publishing.
 - Approved the Netlify and GitHub browser sign-ins, and confirmed the GitHub account (Ibeuk) that owns the repository.
+- Authorized making the repository public and linking the Netlify project to it, and approved the GitHub access request that Netlify showed.
 - Manual testing or review by you: ____________ (fill in, or delete this line)
 
 **Claude Code's actions**
@@ -35,6 +36,8 @@ A mini employee offboarding tracker built as a static web app (plain HTML, CSS a
 - Wrote the README, built the ZIP, extracted it to a fresh folder and ran the browser checks on the extracted copy.
 - Deployed a clean export of commit `0ab8a32` (the five app files, no build step) to a new Netlify project on your free team, after you approved the sign-in. It then ran 19 checks against the live URL in a fresh browser profile.
 - Published to the GitHub account you confirmed: created the private repository, pushed the verified commit with its history, added the links to the README, added these notes under `docs/`, and attached the source ZIP to release `v1.0.0`.
+- Scanned the exact repository (every file, the full history, the release notes and the ZIP) for credentials and personal data, found none, and then made the repository public.
+- Linked the existing Netlify project to the repository (production branch `main`, no build command, publish directory is the repository root), so a push to `main` now deploys the site.
 - Disclosure: the verified commit was first made and pushed to a private repository under another GitHub login that was already on the machine (`paulobreba27`). That repository was left untouched, is still private, and is not part of this submission. The first commit in the history is authored by that login's noreply address.
 
 ## The three key Claude prompts (verbatim, in order)
