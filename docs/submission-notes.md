@@ -7,10 +7,10 @@ A mini employee offboarding tracker built as a static web app (plain HTML, CSS a
 ## Links
 
 - Live demo: https://dokitami-offboarding-vibe.netlify.app/ (Netlify, free plan). Netlify adds a small HTML comment and a script tag to the served `index.html`; every other file is byte-identical to the commit.
-- Private GitHub repository: https://github.com/Ibeuk/dokitami-offboarding-vibe
+- Public GitHub repository: https://github.com/Ibeuk/dokitami-offboarding-vibe
 - Release with the source ZIP: https://github.com/Ibeuk/dokitami-offboarding-vibe/releases/tag/v1.0.0
-- Verified source commit: `0ab8a32803cac1c5e1aec7efc3a8f3afd8957a5e` (the app and README as tested). Later commits only add the links in the README and these notes.
-- Evaluator access: the repository is private, so the evaluator sees a 404 until the owner invites them. In GitHub: repository **Settings, Collaborators, Add people** (read access is enough), then the evaluator accepts the email invitation. Alternatively send the ZIP from the release.
+- Verified source commit: `0ab8a32803cac1c5e1aec7efc3a8f3afd8957a5e` (the app and README as tested). Later commits only change documentation (README wording and these notes); the app files are unchanged.
+- Evaluator access: the repository, the release and the ZIP download are public, so no login or invitation is needed.
 
 ## Timing
 
@@ -35,7 +35,7 @@ A mini employee offboarding tracker built as a static web app (plain HTML, CSS a
 - Wrote the README, built the ZIP, extracted it to a fresh folder and ran the browser checks on the extracted copy.
 - Deployed a clean export of commit `0ab8a32` (the five app files, no build step) to a new Netlify project on your free team, after you approved the sign-in. It then ran 19 checks against the live URL in a fresh browser profile.
 - Published to the GitHub account you confirmed: created the private repository, pushed the verified commit with its history, added the links to the README, added these notes under `docs/`, and attached the source ZIP to release `v1.0.0`.
-- Disclosure: the verified commit was first made and pushed to a private repository under another GitHub login that was already on the machine (`paulobreba27`). That repository was left untouched and is not part of this submission. The first commit in the history is authored by that login's noreply address.
+- Disclosure: the verified commit was first made and pushed to a private repository under another GitHub login that was already on the machine (`paulobreba27`). That repository was left untouched, is still private, and is not part of this submission. The first commit in the history is authored by that login's noreply address.
 
 ## The three key Claude prompts (verbatim, in order)
 

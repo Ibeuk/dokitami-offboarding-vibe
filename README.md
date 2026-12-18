@@ -5,11 +5,9 @@ A small static web app for tracking employee exits. Add an employee, work throug
 ## Links
 
 - Live demo: https://dokitami-offboarding-vibe.netlify.app/
-- Source code (private GitHub repository): https://github.com/Ibeuk/dokitami-offboarding-vibe
+- Source code (public GitHub repository): https://github.com/Ibeuk/dokitami-offboarding-vibe
 - Release with the source ZIP: https://github.com/Ibeuk/dokitami-offboarding-vibe/releases/tag/v1.0.0
 - Submission notes: `docs/submission-notes.md` in the GitHub repository (not part of the ZIP)
-
-The repository is private, so it is visible only to people the owner invites as collaborators.
 
 ## Run locally
 
