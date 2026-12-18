@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offboarding Tracker</title>
+  <meta name="description" content="Track employee exits, six-part clearance checklists and final pay.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ffd60a'/%3E%3Cpath d='M4 8.5l3 3 5-6' stroke='%231c1917' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Employee Offboarding Tracker</h1>
+      <p>Track each exit through six clearances, then record and close out final pay.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="banner banner-error">This tracker needs JavaScript turned on to work.</p></noscript>
+
+    <div id="banner" class="banner" role="alert" hidden>
+      <span id="banner-text"></span>
+      <button type="button" id="banner-dismiss" class="btn btn-small btn-ghost">Dismiss</button>
+    </div>
+
+    <!-- Summary across ALL records (not affected by filters) -->
+    <section class="stats" aria-labelledby="stats-heading">
+      <h2 id="stats-heading" class="sr-only">Summary of all records</h2>
+      <div class="stat">
+        <p class="stat-label">Total exits</p>
+        <p class="stat-value" id="stat-total">0</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Fully cleared</p>
+        <p class="stat-value" id="stat-cleared">0</p>
+        <p class="stat-sub">All six clearances Done</p>
+      </div>
+      <div class="stat">
+        <p class="stat-label">Total final pay</p>
+        <p class="stat-value" id="stat-pay">&#8358;0.00</p>
+        <p class="stat-sub" id="stat-pay-sub">No records yet</p>
+      </div>
+    </section>
+    <p class="notice">Final pay will be paid when salaries are paid, except where stated otherwise by Management.</p>
+
+    <!-- Add / edit form -->
+    <section class="panel" id="form-panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add employee</h2>
+      <p id="edit-note" class="edit-note" hidden></p>
+      <form id="employee-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Full name <span class="req" aria-hidden="true">(required)</span></label>
+            <input id="f-name" type="text" maxlength="100" autocomplete="off" required aria-describedby="err-name">
+            <p class="error" id="err-name"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-department">Department <span class="req" aria-hidden="true">(required)</span></label>
+            <input id="f-department" type="text" maxlength="60" list="department-options" autocomplete="off" required aria-describedby="err-department">
+            <datalist id="department-options">
+              <option value="Admin"></option>
+              <option value="Customer Support"></option>
+              <option value="Engineering"></option>
+              <option value="Finance"></option>
+              <option value="HR"></option>
+              <option value="IT"></option>
+              <option value="Legal"></option>
+              <option value="Marketing"></option>
+              <option value="Operations"></option>
+              <option value="Sales"></option>
+            </datalist>
+            <p class="error" id="err-department"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-exitType">Exit type <span class="req" aria-hidden="true">(required)</span></label>
+            <select id="f-exitType" required aria-describedby="err-exitType">
+              <option value="">Select exit type</option>
+              <option value="Resignation">Resignation</option>
+              <option value="Termination">Termination</option>
+              <option value="End of Contract">End of Contract</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="error" id="err-exitType"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-lastWorkingDay">Last working day <span class="req" aria-hidden="true">(required)</span></label>
+            <input id="f-lastWorkingDay" type="date" min="1900-01-01" max="2100-12-31" required aria-describedby="err-lastWorkingDay">
+            <p class="error" id="err-lastWorkingDay"></p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="form-submit" class="btn btn-primary">Add employee</button>
+          <button type="button" id="form-cancel" class="btn btn-ghost" hidden>Cancel edit</button>
+        </div>
+        <p id="form-status" class="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Search, filters and list -->
+    <section class="panel" aria-labelledby="list-heading">
+      <h2 id="list-heading">Employees</h2>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="f-search">Search</label>
+          <input id="f-search" type="search" placeholder="Name, department or exit type" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status">
+            <option value="all">All statuses</option>
+            <option value="not-started">Not Started</option>
+            <option value="in-progress">In Progress</option>
+            <option value="ready">Ready for Final Pay</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-dept">Department</label>
+          <select id="f-dept">
+            <option value="all">All departments</option>
+          </select>
+        </div>
+        <div class="field field-button">
+          <button type="button" id="clear-filters" class="btn btn-ghost">Clear filters</button>
+        </div>
+      </div>
+
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+      <div id="employee-list" class="cards"></div>
+      <div id="empty-state" class="empty" hidden></div>
+    </section>
+  </main>
+
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- Plain scripts, loaded in this order: rules (no DOM) -> storage -> user interface -->
+  <script src="rules.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
